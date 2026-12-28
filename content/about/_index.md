@@ -17,4 +17,4 @@ subtitle = "写代码，也写下思考"
 
 - GitHub：[your-github-username](https://github.com/your-github-username)
 - 邮箱：[you@example.com](mailto:you@example.com)
-- RSS：[订阅文章](/blog/feed.xml)
+- RSS 订阅（供 RSS 阅读器使用）：`/blog/feed.xml`
