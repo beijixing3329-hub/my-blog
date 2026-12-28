@@ -89,13 +89,13 @@ git push
 
 ## 上线配置
 
-源码仓库已推送到 GitHub：<https://github.com/beijixing3329/my-blog>（`main` 分支，日常推送即自动触发 CI）。剩余上线步骤是在 Cloudflare Pages 里把仓库接上，只需要在网页上点几项，不需要写代码或配服务器：
+源码仓库已推送到 GitHub：<https://github.com/beijixing3329-hub/my-blog>（`main` 分支，日常推送即自动触发 CI）。剩余上线步骤是在 Cloudflare Pages 里把仓库接上，只需要在网页上点几项，不需要写代码或配服务器：
 
 ### 1. 在 Cloudflare Pages 连接仓库
 
 1. 打开 <https://dash.cloudflare.com/>，登录或注册一个 Cloudflare 账号（免费，不需要绑卡）。
 2. 左侧菜单点 **Workers & Pages** → 右上角 **Create（创建）** → 选 **Pages** → **Connect to Git（连接到 Git）**。
-3. 按提示授权 GitHub，选择仓库 `beijixing3329/my-blog`，点 **Begin setup**。
+3. 按提示授权 GitHub，选择仓库 `beijixing3329-hub/my-blog`，点 **Begin setup**。
 4. 按下表填写，然后点 **Save and Deploy（保存并部署）**：
 
 | 表单项 | 填什么 |
