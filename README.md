@@ -87,22 +87,13 @@ git commit -m "post: 文章标题"
 git push
 ```
 
-## 上线配置（需要你操作）
+## 上线配置
 
-仓库已初始化并完成本地提交，但当前环境没有你的 GitHub 账号与 Cloudflare 账号授权，无法代为创建仓库或连接部署。请按下面 3 步完成：
+源码仓库已推送到 GitHub：<https://github.com/beijixing3329/my-blog>（`main` 分支，日常推送即自动触发 CI）。剩余上线步骤需要在 Cloudflare 控制台操作：
 
-### 1. 创建 GitHub 仓库并推送
+### 1. 在 Cloudflare Pages 连接仓库
 
-在 GitHub 新建空仓库（不要勾选 README），例如 `my-blog`，然后在本目录执行：
-
-```bash
-git remote add origin https://github.com/<你的 GitHub 用户名>/my-blog.git
-git push -u origin main
-```
-
-### 2. 在 Cloudflare Pages 连接仓库
-
-登录 [Cloudflare Dashboard](https://dash.cloudflare.com/) → Workers & Pages → Create → Pages → Connect to Git，选择刚推送的仓库，使用以下配置：
+登录 [Cloudflare Dashboard](https://dash.cloudflare.com/) → Workers & Pages → Create → Pages → Connect to Git，选择 `beijixing3329/my-blog`，使用以下配置：
 
 | 配置项 | 值 |
 | --- | --- |
@@ -116,7 +107,7 @@ git push -u origin main
 
 > 备选：如果不想在 Cloudflare 控制台填构建命令，可使用仓库里的 GitHub Actions（`.github/workflows/deploy.yml`）。在 GitHub 仓库 Settings → Secrets and variables → Actions 中配置 `CLOUDFLARE_API_TOKEN`（权限含 `Cloudflare Pages:Edit`）和 `CLOUDFLARE_ACCOUNT_ID`，并在 Cloudflare 先创建同名 Direct Upload 项目 `my-blog`；之后每次推送 main 会自动构建并用 wrangler 部署。未配置密钥时部署步骤会自动跳过，仅执行构建检查。
 
-### 3. 更新站点地址（可选）
+### 2. 更新站点地址（可选）
 
 `zola.toml` 默认 `base_url = "https://my-blog.pages.dev"`，与项目名 `my-blog` 对应，上线即可用。如果改了项目名或绑定了自定义域名，把 `base_url` 改成实际地址再推送一次。自定义域名可在 Cloudflare Pages 项目 → Custom domains 中添加。
 
