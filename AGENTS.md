@@ -15,7 +15,7 @@ zola build && pagefind --site public
 
 依赖版本：Zola v0.23.6（≥ v0.23.4）、Pagefind v1.6.0 **extended 二进制**（必须用 extended 版本并把可执行文件命名为 `pagefind`，否则中文不会被分词，搜索只能匹配整段文字）。`public/` 是构建产物，已被 `.gitignore` 忽略，不要提交。
 
-CI 与 Cloudflare Pages 的构建命令均已按上述版本与顺序配置（见 `.github/workflows/deploy.yml` 和 README）。
+CI 与 Cloudflare Pages 的构建命令均已按上述版本与顺序配置（见 `.github/workflows/deploy.yml`、`scripts/cloudflare-build.sh` 和 README）。Cloudflare Pages 的构建命令为 `bash scripts/cloudflare-build.sh`。
 
 注意：`zola serve` 只用于写作预览，不生成 Pagefind 索引；验证搜索必须执行上述完整构建，然后用静态服务器打开 `public/`（如 `npx --yes serve public`）。
 

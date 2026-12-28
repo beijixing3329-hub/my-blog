@@ -89,23 +89,26 @@ git push
 
 ## 上线配置
 
-源码仓库已推送到 GitHub：<https://github.com/beijixing3329/my-blog>（`main` 分支，日常推送即自动触发 CI）。剩余上线步骤需要在 Cloudflare 控制台操作：
+源码仓库已推送到 GitHub：<https://github.com/beijixing3329/my-blog>（`main` 分支，日常推送即自动触发 CI）。剩余上线步骤是在 Cloudflare Pages 里把仓库接上，只需要在网页上点几项，不需要写代码或配服务器：
 
 ### 1. 在 Cloudflare Pages 连接仓库
 
-登录 [Cloudflare Dashboard](https://dash.cloudflare.com/) → Workers & Pages → Create → Pages → Connect to Git，选择 `beijixing3329/my-blog`，使用以下配置：
+1. 打开 <https://dash.cloudflare.com/>，登录或注册一个 Cloudflare 账号（免费，不需要绑卡）。
+2. 左侧菜单点 **Workers & Pages** → 右上角 **Create（创建）** → 选 **Pages** → **Connect to Git（连接到 Git）**。
+3. 按提示授权 GitHub，选择仓库 `beijixing3329/my-blog`，点 **Begin setup**。
+4. 按下表填写，然后点 **Save and Deploy（保存并部署）**：
 
-| 配置项 | 值 |
+| 表单项 | 填什么 |
 | --- | --- |
-| 项目名 | `my-blog` |
-| 生产分支 | `main` |
-| 构建命令 | `curl -sSL https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz \| tar -xz -C /tmp && curl -sSL https://github.com/Pagefind/pagefind/releases/download/v1.6.0/pagefind_extended-v1.6.0-x86_64-unknown-linux-musl.tar.gz \| tar -xz -C /tmp && /tmp/zola build && /tmp/pagefind_extended --site public` |
-| 输出目录 | `public` |
-| 环境变量 | 无（可选：`ZOLA_VERSION=0.23.6`） |
+| Project name（项目名） | `my-blog` |
+| Production branch（生产分支） | `main` |
+| Framework preset（框架预设） | `None` / 留空 |
+| Build command（构建命令） | `bash scripts/cloudflare-build.sh` |
+| Build output directory（输出目录） | `public` |
 
-保存后首次构建会自动触发，完成后得到 `https://my-blog.pages.dev`。
+`scripts/cloudflare-build.sh` 会自动下载 Zola 和 Pagefind（extended 中文版），并严格按「先 `zola build`、再 `pagefind`」的顺序构建。等 1–2 分钟构建完成，访问 `https://my-blog.pages.dev` 即可看到博客。
 
-> 备选：如果不想在 Cloudflare 控制台填构建命令，可使用仓库里的 GitHub Actions（`.github/workflows/deploy.yml`）。在 GitHub 仓库 Settings → Secrets and variables → Actions 中配置 `CLOUDFLARE_API_TOKEN`（权限含 `Cloudflare Pages:Edit`）和 `CLOUDFLARE_ACCOUNT_ID`，并在 Cloudflare 先创建同名 Direct Upload 项目 `my-blog`；之后每次推送 main 会自动构建并用 wrangler 部署。未配置密钥时部署步骤会自动跳过，仅执行构建检查。
+> 备选（需要密钥，不推荐新手）：也可以使用仓库里的 GitHub Actions（`.github/workflows/deploy.yml`）：在 GitHub 仓库 Settings → Secrets and variables → Actions 中配置 `CLOUDFLARE_API_TOKEN`（权限含 `Cloudflare Pages:Edit`）和 `CLOUDFLARE_ACCOUNT_ID`，并在 Cloudflare 先创建同名 Direct Upload 项目 `my-blog`；之后每次推送 main 会自动构建并用 wrangler 部署。两种方案选一种即可；不配密钥时 Actions 只做构建检查，不会部署。
 
 ### 2. 更新站点地址（可选）
 
