@@ -1,0 +1,76 @@
+# 站点配置：Zola v0.23 + serene v6.0.0
+# Cloudflare Pages 项目名默认是 my-blog，对应 https://my-blog.pages.dev
+# 如果使用自定义域名或改了项目名，请把 base_url 改成实际访问地址
+base_url = "https://my-blog.pages.dev"
+title = "赵守华的博客"
+description = "记录技术、编程与思考"
+author = "赵守华"
+default_language = "zh"
+theme = "serene"
+output_dir = "public"
+compile_sass = true
+minify_html = false # 保持 false，避免破坏部分样式
+build_search_index = false # 中文搜索由 Pagefind 提供，不使用 Zola 内置索引
+generate_feeds = false # 在各分区 _index.md 中单独开启
+feed_filenames = ["feed.xml"]
+taxonomies = [{ name = "tags" }, { name = "categories" }]
+
+[markdown]
+render_emoji = false
+external_links_target_blank = false
+external_links_no_follow = true
+external_links_no_referrer = true
+smart_punctuation = false
+github_alerts = true
+
+[markdown.highlighting]
+style = "class"
+light_theme = "github-light"
+dark_theme = "github-dark"
+
+[slugify]
+paths = "on"
+taxonomies = "on"
+anchors = "on"
+
+[extra]
+
+nav = [
+  { name = "文章", path = "/blog" },
+  { name = "标签", path = "/tags" },
+  { name = "关于", path = "/about" },
+]
+
+# 首页个人信息（占位，按需修改）
+name = "赵守华"
+handle = "shzhao"
+bio = "开发工程师，记录技术与思考"
+avatar = "img/avatar.png"
+links = [
+  { name = "GitHub", icon = "github", url = "https://github.com/your-github-username" },
+  { name = "Email", icon = "email", url = "mailto:you@example.com" },
+]
+blog_section_path = "/blog"
+
+back_link_text = "返回"
+color_scheme = "auto"
+footer_copyright = "© 2026 赵守华"
+footer_credits = true
+
+not_found_error_text = "404 页面不存在"
+not_found_recover_text = "返回首页"
+
+# 站点级默认显示选项，可在分区 _index.md 或文章 front matter 中覆盖
+date_format = "%Y-%m-%d"
+toc = true
+code_copy = true
+comment = false
+math = false
+mermaid = false
+outdated_alert = false
+outdated_alert_days = 120
+outdated_alert_text_before = "本文最后更新于 "
+outdated_alert_text_after = " 天前，内容可能已过时。"
+
+reaction = false
+reaction_align = "right"

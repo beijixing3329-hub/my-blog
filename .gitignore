@@ -1,0 +1,12 @@
+# 构建产物
+public/
+
+# 依赖与本地工具缓存
+node_modules/
+.wrangler/
+.cache/
+
+# 系统与日志
+.DS_Store
+Thumbs.db
+*.log
