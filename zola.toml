@@ -1,7 +1,7 @@
 # 站点配置：Zola v0.23 + serene v6.0.0
-# Cloudflare Pages 项目名默认是 my-blog，对应 https://my-blog.pages.dev
-# 如果使用自定义域名或改了项目名，请把 base_url 改成实际访问地址
-base_url = "https://my-blog.pages.dev"
+# Cloudflare Pages 项目实际地址（项目名 my-blog-ahz）
+# 如果绑定了自定义域名，请把 base_url 改成实际访问地址
+base_url = "https://my-blog-ahz.pages.dev"
 title = "赵守华的博客"
 description = "记录技术、编程与思考"
 author = "赵守华"

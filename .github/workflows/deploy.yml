@@ -14,7 +14,7 @@ env:
   ZOLA_VERSION: "0.23.6"
   PAGEFIND_VERSION: "1.6.0"
   # Cloudflare Pages 项目名，需与 Cloudflare 控制台中的项目名一致
-  CLOUDFLARE_PAGES_PROJECT: "my-blog"
+  CLOUDFLARE_PAGES_PROJECT: "my-blog-ahz"
 
 jobs:
   build:

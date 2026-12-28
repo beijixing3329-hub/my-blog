@@ -100,19 +100,19 @@ git push
 
 | 表单项 | 填什么 |
 | --- | --- |
-| Project name（项目名） | `my-blog` |
+| Project name（项目名） | `my-blog-ahz`（已创建，对应 `https://my-blog-ahz.pages.dev`） |
 | Production branch（生产分支） | `main` |
 | Framework preset（框架预设） | `None` / 留空 |
 | Build command（构建命令） | `bash scripts/cloudflare-build.sh` |
 | Build output directory（输出目录） | `public` |
 
-`scripts/cloudflare-build.sh` 会自动下载 Zola 和 Pagefind（extended 中文版），并严格按「先 `zola build`、再 `pagefind`」的顺序构建。等 1–2 分钟构建完成，访问 `https://my-blog.pages.dev` 即可看到博客。
+`scripts/cloudflare-build.sh` 会自动下载 Zola 和 Pagefind（extended 中文版），并严格按「先 `zola build`、再 `pagefind`」的顺序构建。等 1–2 分钟构建完成，访问 `https://my-blog-ahz.pages.dev` 即可看到博客。
 
-> 备选（需要密钥，不推荐新手）：也可以使用仓库里的 GitHub Actions（`.github/workflows/deploy.yml`）：在 GitHub 仓库 Settings → Secrets and variables → Actions 中配置 `CLOUDFLARE_API_TOKEN`（权限含 `Cloudflare Pages:Edit`）和 `CLOUDFLARE_ACCOUNT_ID`，并在 Cloudflare 先创建同名 Direct Upload 项目 `my-blog`；之后每次推送 main 会自动构建并用 wrangler 部署。两种方案选一种即可；不配密钥时 Actions 只做构建检查，不会部署。
+> 备选（需要密钥，不推荐新手）：也可以使用仓库里的 GitHub Actions（`.github/workflows/deploy.yml`）：在 GitHub 仓库 Settings → Secrets and variables → Actions 中配置 `CLOUDFLARE_API_TOKEN`（权限含 `Cloudflare Pages:Edit`）和 `CLOUDFLARE_ACCOUNT_ID`，并在 Cloudflare 先创建同名 Direct Upload 项目 `my-blog-ahz`；之后每次推送 main 会自动构建并用 wrangler 部署。两种方案选一种即可；不配密钥时 Actions 只做构建检查，不会部署。
 
 ### 2. 更新站点地址（可选）
 
-`zola.toml` 默认 `base_url = "https://my-blog.pages.dev"`，与项目名 `my-blog` 对应，上线即可用。如果改了项目名或绑定了自定义域名，把 `base_url` 改成实际地址再推送一次。自定义域名可在 Cloudflare Pages 项目 → Custom domains 中添加。
+`zola.toml` 默认 `base_url = "https://my-blog-ahz.pages.dev"`，与 Cloudflare Pages 项目 `my-blog-ahz` 对应，上线即可用。如果绑定了自定义域名，把 `base_url` 改成实际地址再推送一次。自定义域名可在 Cloudflare Pages 项目 → Custom domains 中添加。
 
 同时建议把 `zola.toml` 里的占位信息改成自己的：`title`、`description`、`author`、`[extra]` 下的 `name`、`handle`、`bio`、`links`，以及 `content/about/_index.md` 中的简介与联系方式。
 
